@@ -1378,3 +1378,4 @@ function closeAuthModal() {
         "authModal"
     ).style.display = "none";
 }
+
