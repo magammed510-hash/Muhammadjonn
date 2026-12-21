@@ -1,0 +1,240 @@
+[
+  {
+    "id": 0,
+    "name": "Малако МариМолоко",
+    "category": "grocery",
+    "variants": [
+      {
+        "label": "1.5 л",
+        "weight": "1.5 литр",
+        "price": "35.00",
+        "oldPrice": "38.00"
+      },
+      {
+        "label": "1 л",
+        "weight": "1 литр",
+        "price": "25.00",
+        "oldPrice": "27.00"
+      },
+      {
+        "label": "480 г",
+        "weight": "480 грамм",
+        "price": "15.00",
+        "oldPrice": "18.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 1,
+    "name": "RC Cola",
+    "category": "drinks",
+    "variants": [
+      {
+        "label": "1.5 л",
+        "weight": "1.5 литр",
+        "price": "14.00",
+        "oldPrice": "16.00"
+      },
+      {
+        "label": "1 л",
+        "weight": "1 литр",
+        "price": "11.00",
+        "oldPrice": "12.00"
+      },
+      {
+        "label": "500 мл",
+        "weight": "500 мл",
+        "price": "7.00",
+        "oldPrice": "8.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 2,
+    "name": "Fanta Апельсин",
+    "category": "drinks",
+    "variants": [
+      {
+        "label": "1.5 л",
+        "weight": "1.5 литр",
+        "price": "11.50",
+        "oldPrice": "14.00"
+      },
+      {
+        "label": "1 л",
+        "weight": "1 литр",
+        "price": "9.00",
+        "oldPrice": "10.00"
+      },
+      {
+        "label": "500 мл",
+        "weight": "500 мл",
+        "price": "6.00",
+        "oldPrice": "7.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 3,
+    "name": "Мохито Fiesta",
+    "category": "drinks",
+    "variants": [
+      {
+        "label": "1 л",
+        "weight": "1 литр",
+        "price": "9.50",
+        "oldPrice": "12.00"
+      },
+      {
+        "label": "500 мл",
+        "weight": "500 мл",
+        "price": "6.00",
+        "oldPrice": "7.00"
+      }
+    ],
+    "flavors": [
+      {
+        "label": "🍓 Клубничӣ (Сурх)",
+        "value": "Клубничӣ",
+        "color": "#e11d48"
+      },
+      {
+        "label": "🌿 Мохито классикӣ (Сабз)",
+        "value": "Мохито классикӣ",
+        "color": "#16a34a"
+      },
+      {
+        "label": "🥭 Манго-Кокос (Норанҷӣ)",
+        "value": "Манго-Кокос",
+        "color": "#f97316"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Нежниий",
+    "category": "grocery",
+    "variants": [
+      {
+        "label": "5%",
+        "price": "6.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 5,
+    "name": "Сладонеж",
+    "category": "sweets",
+    "variants": [
+      {
+        "label": "1 ????",
+        "price": "20.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 6,
+    "name": "Мини-Рулет",
+    "category": "sweets",
+    "variants": [
+      {
+        "label": "1 ????",
+        "price": "15.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 7,
+    "name": "Tolo",
+    "category": "sweets",
+    "variants": [
+      {
+        "label": "калон",
+        "price": "3.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 8,
+    "name": "Frutis",
+    "category": "grocery",
+    "variants": [
+      {
+        "label": "8%",
+        "price": "8.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 9,
+    "name": "Олёнка",
+    "category": "sweets",
+    "variants": [
+      {
+        "label": "1 ????",
+        "price": "12.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 10,
+    "name": "Воздушный",
+    "category": "sweets",
+    "variants": [
+      {
+        "label": "1 ????",
+        "price": "12.00"
+      }
+    ],
+    "flavors": [
+      {
+        "label": "⚫ Шоколади сиёҳ (Чёрный)",
+        "value": "Шоколади сиёҳ",
+        "color": "#1f2937"
+      },
+      {
+        "label": "⚪ Шоколади сафед (Белый)",
+        "value": "Шоколади сафед",
+        "color": "#94a3b8"
+      },
+      {
+        "label": "🟤 Шоколади ширӣ (Молочный)",
+        "value": "Шоколади ширӣ",
+        "color": "#a16207"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Milka",
+    "category": "sweets",
+    "variants": [
+      {
+        "label": "1 ????",
+        "price": "15.00"
+      }
+    ],
+    "flavors": []
+  },
+  {
+    "id": 12,
+    "name": "GORILLA",
+    "category": "drinks",
+    "variants": [
+      {
+        "label": "1 ????",
+        "price": "13.00"
+      }
+    ],
+    "flavors": []
+  }
+]

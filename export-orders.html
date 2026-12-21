@@ -1,0 +1,11 @@
+<!doctype html><html lang="tg"><meta charset="utf-8"><title>Раҳимов</title>
+<p>Ин файлро дар ҳамон суроға ва браузери сайти пешина кушоед. Файл маълумоти шахсӣ дорад. Онро махфӣ нигоҳ доред.</p>
+<button>Сабти таърихи фармоишҳо</button>
+<script>document.querySelector('button').onclick=()=>{
+const data=localStorage.getItem('market_all_orders')
+if(!data)return alert('Фармоиш ёфт нашуд')
+const a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}))
+a.download='orders.json'
+a.click()
+}</script></html>
