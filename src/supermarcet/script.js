@@ -330,37 +330,65 @@ const productCards = document.querySelectorAll('.product-card');
 const sectionTitle = document.getElementById('sectionTitle');
 
 categoryCards.forEach(catCard => {
+    catCard.tabIndex = 0;
+    catCard.setAttribute('role', 'button');
+    catCard.setAttribute('aria-pressed', catCard.classList.contains('active'));
+    catCard.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            catCard.click();
+        }
+    });
     catCard.addEventListener('click', () => {
         categoryCards.forEach(c => c.classList.remove('active'));
         catCard.classList.add('active');
-        const selectedCategory = catCard.dataset.category;
+        categoryCards.forEach(item => item.setAttribute('aria-pressed', item === catCard));
         if (sectionTitle) sectionTitle.textContent = catCard.querySelector('h3').textContent;
 
-        productCards.forEach(card => {
-            card.style.display = (selectedCategory === 'all' || card.dataset.category === selectedCategory) ? "block" : "none";
-        });
+        filterCatalog();
     });
 });
 
 const searchInput = document.getElementById('searchInput');
 const emptySearchState = document.getElementById('emptySearchState');
 
-if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase().trim();
+function filterCatalog() {
+        const selected = document.querySelector('.category-card.active')?.dataset.category || 'all';
+        const searchTerm = searchInput?.value.toLowerCase().trim() || '';
         let visibleCount = 0;
         productCards.forEach(card => {
             const title = card.querySelector('h3').textContent.toLowerCase();
-            if (title.includes(searchTerm)) {
-                card.style.display = "block";
+            if ((selected === 'all' || selected === card.dataset.category) && title.includes(searchTerm)) {
+                card.style.display = "flex";
                 visibleCount++;
             } else {
                 card.style.display = "none";
             }
         });
         if (emptySearchState) emptySearchState.style.display = visibleCount === 0 ? "block" : "none";
-    });
 }
+
+searchInput?.addEventListener('input', filterCatalog);
+document.querySelector('.search-btn')?.addEventListener('click', () => {
+    filterCatalog();
+    sectionTitle?.scrollIntoView({block: 'center'});
+});
+document.getElementById('backupMarket')?.addEventListener('click', () => {
+    if (!confirm('Файл маълумоти шахсӣ дорад. Онро дар ҷои бехатар нигоҳ доред. Зеркашӣ мекунед?')) return;
+    try {
+        const data = {};
+        for (const key of ['market_all_orders', 'market_all_clients']) {
+            data[key] = JSON.parse(localStorage.getItem(key) ?? '[]');
+        }
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+        link.download = 'rahimov-' + Date.now() + '.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch {
+        alert('Нусха сохта нашуд. Маълумоти браузер тағйир наёфт.');
+    }
+});
 
 // Dark Mode
 const darkModeBtn = document.getElementById('darkModeToggle');

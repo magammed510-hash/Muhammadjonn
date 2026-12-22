@@ -1,0 +1,114 @@
+body {
+    --primary: #087550;
+    --accent-ink: #075239;
+    --edge: #dce7e0;
+}
+body:not(.dark-theme) {
+    background: #f5f8f5;
+    color: #16352c;
+}
+body.dark-theme {
+    --edge: #38534c;
+    --accent-ink: #81e5bb;
+}
+body .hero-section {
+    background: linear-gradient(115deg, #073d32, #086347);
+    animation: none;
+    width: min(1160px, calc(100% - 40px));
+    padding: clamp(24px, 4vw, 48px) 0;
+    box-shadow: 0 12px 30px #06392914;
+}
+.hero-container { gap: 24px; }
+.hero-image { flex: 0 1 42%; min-width: 0; }
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-height: 310px;
+    object-fit: cover;
+    box-shadow: none;
+}
+.hero-text h1 {
+    font-size: clamp(26px, 3.4vw, 44px);
+    letter-spacing: -.03em;
+    text-shadow: none;
+}
+.hero-text .shop-now-btn {
+    color: #16352c;
+    background: #ffda75;
+    border-radius: 12px;
+    box-shadow: none;
+}
+.category-grid .category-card,
+.product-grid .product-card {
+    border: 1px solid var(--edge);
+    box-shadow: 0 4px 14px #103e2908;
+    animation: none;
+    min-width: 0;
+}
+.category-grid .category-card.active,
+.product-card .add-to-cart-btn,
+.search-input-box .search-btn,
+#backupMarket, #authFormSection #saveProfileBtn {
+    background: var(--primary) !important;
+    color: white;
+    box-shadow: none;
+}
+.category-card.active h3 { color: white; }
+.product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.product-card {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+.product-card img { height: clamp(140px, 15vw, 190px); }
+.product-card .price-box { margin-top: auto; padding-top: 12px; flex-wrap: wrap; }
+.product-card .new-price { color: var(--accent-ink); }
+.product-card select { max-width: 100%; min-width: 0; }
+.product-card .add-to-cart-btn { min-height: 44px; border-radius: 12px; }
+.product-grid .product-card:hover {
+    transform: translateY(-3px);
+    border-color: #67b899;
+    box-shadow: 0 10px 24px #103e2914;
+}
+body.not-registered #profileModal {
+    background: linear-gradient(125deg, #04392df2, #07513dcc),
+                url("./img3/WhatsApp Image 2026-08-14 at 06.34.32.jpeg") center / cover;
+}
+body.not-registered #profileModal .modal-content {
+    max-width: 440px !important;
+    border-radius: 24px;
+    padding: clamp(20px, 5vw, 36px);
+}
+#authFormSection::before {
+    content: "SUPERMARKET  /  РАҲИМОВ";
+    display: block;
+    color: var(--accent-ink);
+    text-align: center;
+    font: 700 12px system-ui;
+    letter-spacing: .14em;
+    margin-bottom: 18px;
+}
+.dark-theme #authFormSection :is(h2,p) { color: #edf7f2 !important; }
+body :focus-visible { outline: 3px solid #da9414; outline-offset: 3px; }
+@media (max-width: 1000px) {
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .hero-container { flex-direction: column; padding: 0 18px; text-align: center; }
+    .hero-image img { max-height: 180px; }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .product-grid .product-card { padding: 10px; border-radius: 15px; }
+    .product-card img { height: 120px; }
+    .product-card .add-to-cart-btn { padding: 9px 4px; font-size: 13px; }
+    .product-card .quantity-controller { max-width: 100%; gap: 6px; }
+    .product-card .variant-picker { flex-wrap: wrap; }
+}
+@media (max-width: 355px) {
+    .product-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
